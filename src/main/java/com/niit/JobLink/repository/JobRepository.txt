@@ -1,0 +1,12 @@
+package com.niit.joblink.repository;
+
+import com.niit.joblink.model.User;
+import org.springframework.data.jpa.repository.JpaRepository;
+import org.springframework.stereotype.Repository;
+import java.util.Optional;
+
+@Repository
+public interface UserRepository extends JpaRepository<User, Long> {
+    // CRITICAL: Spring Data JPA automatically writes the SQL for this query based on the method name
+    Optional<User> findByUsername(String username);
+}

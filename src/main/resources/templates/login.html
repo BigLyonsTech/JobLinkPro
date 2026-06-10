@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>JobLink Pro - Secure Gateway</title>
+    <style>
+        :root {
+            --bg: #0f172a;
+            --glass: rgba(30, 41, 59, 0.7);
+            --border: rgba(255, 255, 255, 0.1);
+            --accent: #38bdf8;
+            --text: #f8fafc;
+        }
+        * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; }
+        body { background: var(--bg); color: var(--text); display: flex; justify-content: center; align-items: center; min-height: 100vh; overflow: hidden; position: relative; }
+        
+        /* Ambient Background Elements */
+        body::before, body::after { content: ''; position: absolute; width: 300px; height: 300px; border-radius: 50%; filter: blur(120px); z-index: -1; }
+        body::before { top: 10%; left: 15%; background: rgba(56, 189, 248, 0.2); }
+        body::after { bottom: 10%; right: 15%; background: rgba(99, 102, 241, 0.2); }
+
+        .login-card { background: var(--glass); backdrop-filter: blur(12px); border: 1px solid var(--border); padding: 40px; border-radius: 24px; width: 100%; max-width: 420px; box-shadow: 0 20px 40px rgba(0,0,0,0.3); }
+        .logo { font-size: 28px; font-weight: 800; color: var(--accent); margin-bottom: 8px; text-align: center; letter-spacing: -0.5px; }
+        .logo span { color: #f8fafc; }
+        .subtitle { text-align: center; color: #94a3b8; font-size: 14px; margin-bottom: 32px; }
+        
+        .form-group { margin-bottom: 20px; }
+        label { display: block; font-size: 13px; font-weight: 600; color: #cbd5e1; margin-bottom: 8px; text-transform: uppercase; letter-spacing: 0.5px; }
+        input { width: 100%; padding: 14px 16px; background: rgba(15, 23, 42, 0.6); border: 1px solid var(--border); border-radius: 12px; color: white; font-size: 15px; transition: all 0.3s ease; }
+        input:focus { outline: none; border-color: var(--accent); box-shadow: 0 0 0 3px rgba(56, 189, 248, 0.15); }
+        
+        .btn { width: 100%; padding: 14px; background: linear-gradient(135deg, #0ea5e9, #6366f1); border: none; border-radius: 12px; color: white; font-size: 16px; font-weight: 600; cursor: pointer; margin-top: 10px; transition: transform 0.2s ease, opacity 0.2s ease; }
+        .btn:hover { opacity: 0.95; transform: translateY(-1px); }
+        .btn:active { transform: translateY(0); }
+        
+        .error-message { background: rgba(239, 68, 68, 0.15); border: 1px solid rgba(239, 68, 68, 0.3); color: #fca5a5; padding: 12px; border-radius: 12px; font-size: 14px; text-align: center; margin-bottom: 20px; }
+    </style>
+</head>
+<body>
+
+<div class="login-card">
+    <div class="logo">JobLink<span>Pro</span></div>
+    <div class="subtitle">SaaS Enterprise Recruitment Suite</div>
+
+    <div th:if="${param.error}" class="error-message">
+        Invalid credentials. Please verify and retry.
+    </div>
+
+    <form th:action="@{/login}" method="POST">
+        <div class="form-group">
+            <label>Interface Principal ID</label>
+            <input type="text" name="username" placeholder="e.g., admin@joblink.com" required autocomplete="off">
+        </div>
+        <div class="form-group">
+            <label>Security Keyphrase</label>
+            <input type="password" name="password" placeholder="••••••••" required>
+        </div>
+        <button type="submit" class="btn">Initialize Dashboard</button>
+    </form>
+</div>
+
+</body>
+</html>
